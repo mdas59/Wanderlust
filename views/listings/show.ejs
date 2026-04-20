@@ -1,0 +1,196 @@
+<% layout("layouts/boilerplate") -%>
+  <% if(listing.geometry && listing.geometry.coordinates) { %>
+    <script>
+      const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>;
+      console.log("ejs", coordinates);
+      const listingLocation = "<%= listing.location %>";
+    </script>
+    <% } %>
+      <br><br>
+      <div class="row mt-3">
+        <div class="col-12 col-md-8 offset-md-2 mb-3">
+
+
+          <h3>
+            <%=listing.title%>
+          </h3>
+          <br><br>
+          <div class="card show-card listing-card">
+            <img src="<%=listing.image.url%>" class="card-img-top show-img" alt="list image">
+            <br><br>
+            <div class="card-body">
+              <p class="card-text"> owned by <i> <b>
+                    <%=listing.owner.username%>
+                  </b></i></p>
+              <p class="card-text">
+                <%=listing.description%>
+              </p>
+
+              <p class="card-text">&#8377;<%=listing.price.toLocaleString("en-IN")%></p>
+
+              <p class="card-text">
+                <%=listing.location%>
+              </p>
+
+              <p class="card-text">
+                <%=listing.country%>
+              </p>
+
+              </p>
+            </div>
+            <% <!-- Generate random rating between 3 and 4.5 -->
+              let randomRating = (Math.random() * (4.5 - 3) + 3).toFixed(1);
+              // Round to nearest integer for the star display
+              let starDisplay = Math.round(randomRating);
+              %>
+              <div class="wonderlust-badge mb-2 p-3">
+                <div class="d-flex align-items-center card-body">
+                  <p class="starability-result card-text" data-rating="<%= starDisplay %>">
+                    Rated: <%= randomRating %> stars
+                  </p>
+                  <span class="ms-2 text-muted card-text">(<%= randomRating %>)</span>
+                </div>
+
+                <p class="mt-1 mb-0 card-text" style="font-size: 0.9rem; color: #222;">
+                  <i class="fa-solid fa-circle-check" style="color: #fe424d;"></i>
+                  <b>Verified by Wonderlust</b>
+                </p>
+              </div>
+          </div>
+
+          <div class="btns mb-3">
+            <% if( !currentUser || !(currentUser._id.equals(listing.owner._id))){%>
+              <div class="wishlist-container">
+                <input type="checkbox" id="wishlist-check" <%=currentUser && currentUser.wishlist &&
+                  currentUser.wishlist.includes(listing._id) ? 'checked' : '' %>
+                onchange="toggleWishlist('<%= listing._id %>')">
+                  <label for="wishlist-check" class="btn btn-wishlist d-flex align-items-center">
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="ms-2">Wishlist</span>
+                  </label>
+              </div>
+              <form action="/listings/<%=listing._id%>/booking">
+
+                <button type="submit" class="btn btn-danger mx-3">
+                  Book your stay
+                </button>
+
+              </form>
+              <%}%>
+
+                <% if(currentUser && currentUser._id.equals(listing.owner._id)){%>
+
+                  <a href="/listings/<%=listing._id%>/edit" class="btn btn-dark col-md-2">Edit</a>
+                  <form action="/listings/<%=listing._id%>?_method=delete" method="post">
+
+                    <button type="submit" class="btn btn-danger offset-2">
+                      Delete
+                    </button>
+
+                  </form>
+
+                  <%}%>
+
+          </div>
+
+
+        </div>
+
+        <hr>
+
+        <div class="col-8 offset-2 mb-3 no-reviews">
+          <%if(listing.reviews.length==0) {%>
+            <div class="row">
+
+              <h4>No reviews yet <% if(currentUser){%>
+                  - Be the first one to leave a review
+                  <%}%>
+              </h4>
+            </div>
+            <%}%>
+              <% if(currentUser){%>
+                <hr />
+                <h4>Leave a review</h4>
+                <form action="/listings/<%=listing._id%>/reviews" method="post" novalidate class="needs-validation">
+
+
+
+
+                  <div class="mb-3 mt-3 ">
+                    <label for="rating" class="form-label">Rating</label>
+                    <fieldset class="starability-slot mx-auto">
+                      <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked
+                        aria-label="No rating." />
+                      <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+                      <label for="first-rate1" title="Terrible">1 star</label>
+                      <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+                      <label for="first-rate2" title="Not good">2 stars</label>
+                      <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+                      <label for="first-rate3" title="Average">3 stars</label>
+                      <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+                      <label for="first-rate4" title="Very good">4 stars</label>
+                      <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+                      <label for="first-rate5" title="Amazing">5 stars</label>
+                    </fieldset>
+                  </div>
+                  <div class="mb-3 mt-3">
+                    <label for="comment" class="form-label">Comment</label>
+
+                    <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control"
+                      required></textarea>
+                    <div class="invalid-feedback">Please add some comments fot review</div>
+                  </div>
+                  <button type="submit" class="btn btn-submit">Submit</button>
+                </form>
+                <br>
+                <% }%>
+
+
+                  <hr />
+
+
+                  <%if(listing.reviews.length>0) {%>
+                    <div class="row">
+
+                      <h4>All Reviews</h4>
+                      <%for(review of listing.reviews){%>
+                        <div class="card col-5 ms-3 mb-3">
+                          <div class="card-body">
+
+                            <h5 class="card-title">@<%= review.author.username %>
+                            </h5>
+
+
+
+                            <p class="starability-result card-text" data-rating="<%= review.rating %>">
+                            <p class="card-text">
+                              <%=review.comment%>
+                            </p>
+
+                            </p>
+                          </div>
+                          <% if(currentUser && listing.owner && currentUser._id.equals(review.author._id)){%>
+                            <form action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=delete"
+                              method="post" class="mb-3">
+                              <button class="btn btn-dark btn-sm">Delete</button>
+                            </form>
+                            <% }%>
+                        </div>
+
+                        <%}%>
+                    </div>
+                    <%}%>
+
+
+        </div>
+
+        <% if(listing.geometry.coordinates){%>
+          <div class="col-12 col-md-8 offset-md-2 mb-3 mt-4">
+            <h3>where you'll be</h3>
+            <div id="map"></div>
+
+          </div>
+          <%}%>
+      </div>
+      <script src="/javascript/map.js"></script>
+      <script src="/javascript/wishlist.js"></script>

@@ -1,0 +1,141 @@
+/* navbar styling */
+.navbar {
+    height: 4.3rem;
+    background-color: #fff;
+    z-index: 100;
+}
+
+.navbar-nav {
+    margin-top: 0.6rem;
+}
+
+.fa-compass {
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.btn-search {
+    background-color: #fe424d;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 0 1rem;
+}
+
+.btn-search:hover {
+    color: #fe424d;
+    background-color: white;
+}
+
+.btn-search i {
+    display: inline;
+    margin-right: 0.5rem;
+}
+
+.input-search {
+    border-radius: 25px;
+    padding: 0.5rem 3rem;
+    font-size: 0.95rem;
+    width: 20vw;
+    min-width: 180px;
+    transition: width 0.3s;
+}
+
+.nav-link {
+    color: #222222 !important;
+}
+
+.add-home-btn,
+.nav-btn {
+    border-radius: 25px;
+    font-weight: 500;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+
+}
+
+
+.add-home-btn .nav-link,
+.nav-btn .nav-link {
+    padding: 0 10px !important;
+    line-height: 2rem;
+}
+
+
+.add-home-btn:hover {
+    color: white !important;
+    background-color: #fe424d;
+}
+
+.nav-btn:hover {
+    color: white !important;
+    background-color: #fe424d;
+}
+
+
+.navbar-collapse {
+    background-color: #fff;
+    padding-bottom: 1rem;
+}
+
+
+
+/* media query for all screen sizes*/
+@media (max-width: 1000px) {
+    .input-search {
+        width: 27vw;
+    }
+}
+
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: white;
+        padding: 1rem 0;
+    }
+
+    .navbar-nav {
+        align-items: center;
+        /* center everything when collapsed */
+        text-align: center;
+    }
+
+    .nav-item {
+        margin-bottom: 0.8rem;
+        min-width: 52%;
+    }
+
+    .input-search {
+        width: 70vw;
+        /* on mobile/tablet search should be wide */
+        margin-bottom: 10px;
+    }
+
+    .btn-search {
+        height: 2.6rem;
+        padding: 0 0.7rem;
+        border: 0.3rem;
+
+    }
+
+
+    .add-home-btn,
+    .nav-btn {
+        width: fit-content;
+        margin-right: 0 !important;
+    }
+
+    .explore {
+        display: none;
+    }
+
+    .log-out,
+    .log-in,
+    .sign-up {
+        border: 1px solid red;
+        border-radius: 25px;
+    }
+}

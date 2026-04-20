@@ -1,0 +1,31 @@
+<% layout("layouts/boilerplate") -%>
+    <%- include("../includes/profileHeader.ejs") %>
+
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-2 px-5">
+            <% for(let booking of bookings) { %>
+                <a href="/activities/stays/<%= booking._id %>" class="list-link">
+                    <div class="card col listing-card">
+                        <img src="<%= booking.listing.image.url %>" class="card-img-top" style="height: 20rem;">
+
+
+
+
+                        <div class="card-img-overlay">
+                            <p class="card-text">
+                                <%=booking.listing.description%>
+                            </p>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                <b>
+                                    <%= booking.listing.title %>
+                                </b>
+                                <br>
+                                <small class="text-muted">Stay: <%= booking.checkIn.toDateString() %></small>
+
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                <% } %>
+        </div>

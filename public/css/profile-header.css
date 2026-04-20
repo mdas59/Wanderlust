@@ -1,0 +1,56 @@
+/* profileheader styling */
+
+.profile-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    /* prevent layout breaking if screen is small */
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* hide scrollbar for mobile */
+.profile-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.profile-link {
+    margin: 0 2rem;
+    text-decoration: none;
+    color: #222;
+    opacity: 0.6;
+    font-weight: 600;
+    transition: 0.2s;
+    /* forces text to stay on one line */
+    white-space: nowrap;
+    padding-bottom: 5px;
+}
+
+.profile-link:hover,
+.profile-link.active {
+    opacity: 1;
+    border-bottom: 2px solid #fe424d;
+}
+
+/* media query for smaller screen size */
+@media (max-width: 500px) {
+    .profile-link {
+        margin: 0 0.8rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .profile-link {
+        margin: 0 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .profile-nav {
+        /* if the screen gets very small
+               let it scroll horizontally instead of overlapping */
+        justify-content: flex-start;
+        padding-left: 1rem;
+    }
+}

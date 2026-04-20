@@ -1,0 +1,72 @@
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+
+.container-fluid {
+    flex: 1 !important;
+
+}
+
+
+/* universal card styling for every image card*/
+
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body {
+    padding: 0 !important;
+}
+
+.card-text {
+    font-weight: 400 !important;
+}
+
+.list-link {
+    text-decoration: none;
+}
+
+/* overlay effect on a card */
+.card-img-overlay {
+    opacity: 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+
+}
+
+.card-img-overlay:hover {
+    opacity: 0.2;
+    background-color: white;
+    color: #222222;
+}
+
+
+
+/* universal flash card styling */
+.flash-container {
+    position: fixed;
+    top: 5rem;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    pointer-events: none;
+}
+
+.custom-alert {
+    pointer-events: auto;
+    box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.15);
+    border: none;
+    border-radius: 0.8rem;
+}

@@ -1,0 +1,134 @@
+<% layout("layouts/boilerplate") -%>
+  <% if(wishlist.geometry && wishlist.geometry.coordinates) { %>
+  <script>
+    const coordinates = <%- JSON.stringify(wishlist.geometry.coordinates) %>;
+    const listingLocation = "<%= wishlist.location %>";
+  </script>
+    <% } %>
+  <br><br>
+  <div class="row mt-3">
+    <div class="col-12 col-md-8 offset-md-2 mb-3">
+
+
+      <h3>
+        <%=wishlist.title%>
+      </h3>
+      <br><br>
+      <div class="card show-card listing-card">
+        <img src="<%=wishlist.image.url%>" class="card-img-top show-img" alt="list image">
+        <br><br>
+        <div class="card-body">
+          <p class="card-text"> owned by <i> <b>
+                <%=wishlist.owner.username%>
+              </b></i></p>
+          <p class="card-text">
+            <%=wishlist.description%>
+          </p>
+
+          <p class="card-text">&#8377;<%=wishlist.price.toLocaleString("en-IN")%></p>
+
+          <p class="card-text">
+            <%=wishlist.location%>
+          </p>
+
+          <p class="card-text">
+            <%=wishlist.country%>
+          </p>
+
+          </p>
+        </div>
+        <% <!-- Generate random rating between 3 and 4.5 for rating -->
+          let randomRating = (Math.random() * (4.5 - 3) + 3).toFixed(1);
+
+          // Round to nearest integer for the star display
+          let starDisplay = Math.round(randomRating);
+          %>
+          <div class="wonderlust-badge mb-2 p-3">
+            <div class="d-flex align-items-center card-body">
+              <p class="starability-result card-text" data-rating="<%= starDisplay %>">
+                Rated: <%= randomRating %> stars
+              </p>
+              <span class="ms-2 text-muted card-text">(<%= randomRating %>)</span>
+            </div>
+
+            <p class="mt-1 mb-0 card-text" style="font-size: 0.9rem; color: #222;">
+              <i class="fa-solid fa-circle-check" style="color: #fe424d;"></i>
+              <b>Verified by Wonderlust</b>
+            </p>
+          </div>
+      </div>
+      <div class="btns mb-3">
+        <% if( !currentUser || !(currentUser._id.equals(wishlist.owner._id))){%>
+          <div class="wishlist-container">
+            <input type="checkbox" id="wishlist-check" <%=currentUser && currentUser.wishlist &&
+              currentUser.wishlist.includes(wishlist._id) ? 'checked' : '' %>
+            onchange="toggleWishlist('<%= wishlist._id %>')">
+              <label for="wishlist-check" class="btn btn-wishlist d-flex align-items-center">
+                <i class="fa-solid fa-heart"></i>
+                <span class="ms-2">Wishlist</span>
+              </label>
+          </div>
+          <form action="/listings/<%=wishlist._id%>/booking">
+
+            <button type="submit" class="btn btn-danger mx-3">
+              Book your stay
+            </button>
+
+          </form>
+          <%}%>
+      </div>
+
+
+    </div>
+
+
+    <hr>
+
+
+
+    <%if(wishlist.reviews.length>0) {%>
+      <div class="row">
+
+        <h4>All Reviews</h4>
+        <%for(review of wishlist.reviews){%>
+          <div class="card col-5 ms-3 mb-3">
+            <div class="card-body">
+
+              <h5 class="card-title">@<%= review.author.username %>
+              </h5>
+
+
+              <p class="starability-result card-text" data-rating="<%= review.rating %>">
+              <p class="card-text">
+                <%=review.comment%>
+              </p>
+
+              </p>
+            </div>
+
+            <% if(currentUser && wishlist.owner && currentUser._id.equals(review.author._id)){%>
+              <form action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=delete" method="post"
+                class="mb-3">
+                <button class="btn btn-dark btn-sm">Delete</button>
+              </form>
+              <% }%>
+          </div>
+
+          <%}%>
+      </div>
+      <%}%>
+
+
+  </div>
+
+  <% if(wishlist.geometry.coordinates){%>
+    <div class="col-12 col-md-8 offset-md-2 mb-3 mt-4">
+      <h3>where you'll be</h3>
+      <div id="map"></div>
+
+    </div>
+    <%}%>
+      </div>
+      <script src="/javascript/map.js"></script>
+
+      <script src="/javascript/wishlist.js"></script>

@@ -1,0 +1,42 @@
+/* login/signup Form styling */
+
+.btn-login,
+.btn-signup {
+    height: 3rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    background-color: #fe424d;
+    border: none;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-login:hover,
+.btn-signup:hover {
+    background-color: #ff385c;
+    transform: translateY(-1px);
+}
+
+.sign-up-form .form-control,
+.login-form .form-control {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #ced4da;
+}
+
+.login-form .form-control:focus,
+.sign-up-form .form-control:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 0 0.25rem rgba(254, 66, 77, 0.25);
+}
+
+/* media query for form container for smaller screen size*/
+@media (max-width: 600px) {
+    .form-row.mt-3 {
+        margin-top: 1rem !important;
+    }
+
+    .form-h3 {
+        font-size: 1.5rem;
+    }
+}

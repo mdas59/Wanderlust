@@ -1,0 +1,107 @@
+/* index styling */
+.index-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  gap: 10px;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#filters {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  flex-grow: 1;
+
+
+}
+
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  text-align: center;
+  margin-right: 2rem;
+  margin-top: 1rem;
+  opacity: 0.7;
+  flex: 0 0 auto;
+  /* prevents icons from shrinking */
+  text-decoration: none;
+  color: inherit;
+  transition: 0.2s;
+}
+
+.filter:hover {
+  opacity: 1;
+  border-bottom: 2px solid #fe424d;
+  cursor: pointer;
+}
+
+.filter p {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* slide right icon styling */
+.scroll-indicator {
+  cursor: pointer;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  min-width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.taxInfo {
+  display: none;
+}
+
+.tax-toggle {
+  border: 1px solid red;
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  margin-left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  white-space: nowrap;
+  /* prevents text wrapping */
+  height: 3rem;
+
+}
+
+/* media query for filter div for smaller screen size */
+@media (max-width: 768px) {
+  .index-nav {
+    padding: 0.5rem;
+  }
+
+  .filter {
+    margin-top: 1rem;
+    margin-right: 1.2rem;
+  }
+
+  .tax-toggle {
+    margin-left: 0.5rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    width: auto;
+  }
+}

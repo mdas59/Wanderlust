@@ -1,0 +1,118 @@
+<% layout("layouts/boilerplate") -%>
+  <% if(list.geometry && list.geometry.coordinates) { %>
+  <script>
+    const coordinates = <%- JSON.stringify(list.geometry.coordinates) %>;
+    const listingLocation = "<%= list.location %>";
+  </script>
+   <% } %>
+  <br><br>
+  <div class="row">
+    <div class="col-12 col-md-8 offset-md-2 mb-3">
+
+
+      <h3>
+        <%=list.title%>
+      </h3>
+      <br><br>
+      <div class="card show-card listing-card">
+        <img src="<%=list.image.url%>" class="card-img-top show-img" alt="list image">
+        <br><br>
+        <div class="card-body">
+          <p class="card-text"> owned by <i> <b>
+                <%=list.owner.username%>
+              </b></i></p>
+          <p class="card-text">
+            <%=list.description%>
+          </p>
+
+          <p class="card-text">&#8377;<%=list.price.toLocaleString("en-IN")%></p>
+
+          <p class="card-text">
+            <%=list.location%>
+          </p>
+
+          <p class="card-text">
+            <%=list.country%>
+          </p>
+
+          </p>
+        </div>
+
+      </div>
+
+      <div class="btns mb-3">
+        <% if(currentUser && currentUser._id.equals(list.owner._id)){%>
+          <a href="/listings/<%=list._id%>/edit" class="btn btn-dark col-md-2">Edit</a>
+          <form action="/listings/<%=list._id%>?_method=delete" method="post">
+
+            <button type="submit" class="btn btn-danger offset-2">
+              Delete
+            </button>
+
+          </form>
+
+          <%}%>
+
+      </div>
+
+
+    </div>
+
+    <hr />
+
+
+    <div class="col-8 offset-2 mb-3 no-reviews">
+
+      <%if(list.reviews.length==0) {%>
+        <div class="row">
+          <h4>No reviews yet -
+          </h4>
+        </div>
+        <%}%>
+
+          <hr />
+
+          <%if(list.reviews.length>0) {%>
+            <div class="row">
+              <h4>All Reviews</h4>
+              <%for(review of list.reviews){%>
+                <div class="card col-5 ms-3 mb-3">
+                  <div class="card-body">
+
+                    <h5 class="card-title">@<%= review.author.username %>
+                    </h5>
+
+
+                    <p class="starability-result card-text" data-rating="<%= review.rating %>">
+                    <p class="card-text">
+                      <%=review.comment%>
+                    </p>
+
+                    </p>
+                  </div>
+
+                  <% if(currentUser && list.owner && currentUser._id.equals(review.author._id)){%>
+                    <form action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=delete" method="post"
+                      class="mb-3">
+                      <button class="btn btn-dark btn-sm">Delete</button>
+                    </form>
+                    <% }%>
+
+                </div>
+
+                <%}%>
+            </div>
+            <%}%>
+
+
+    </div>
+
+    <% if(list.geometry.coordinates){%>
+      <div class="col-12 col-md-8 offset-md-2 mb-3 mt-4">
+        <h3>where you'll be</h3>
+        <div id="map"></div>
+
+      </div>
+      <%}%>
+  </div>
+  <script src="/javascript/map.js"></script>

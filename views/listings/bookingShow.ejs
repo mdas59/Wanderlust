@@ -1,0 +1,86 @@
+<% layout("layouts/boilerplate") -%>
+  <% if(booking.listing.geometry && booking.listing.geometry.coordinates) { %>
+    <script>
+        const coordinates = <%- JSON.stringify(booking.listing.geometry.coordinates) %>;
+        const listingLocation = "<%= booking.listing.location %>";
+    </script>
+       <% } %>
+    <div class="row mt-3">
+        <div class="col-12 col-md-8 offset-md-2 mb-3">
+
+            <br>
+            <h3>Reservation Summary</h3>
+            <br>
+            <hr>
+
+            <br>
+            <h3>
+                <%=booking.listing.title%>
+            </h3>
+            <br>
+
+            <div class="card show-card listing-card">
+                <img src="<%= booking.listing.image.url %>" class="card-img-top show-img" alt="listing_image">
+                <div class="card-body">
+                    <p class="card-text">Hosted by - &commat;<b>
+                            <%= booking.listing.owner.username %>
+                        </b></p>
+                    <p class="card-text text-muted">
+                        <%= booking.listing.description %>
+                    </p>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><i class="fa-solid fa-calendar-check me-1"></i> <b>Check-in:</b>
+                                <%= booking.checkIn.toDateString() %>
+                            </p>
+                            <p><i class="fa-solid fa-calendar-xmark me-1"></i> <b>Check-out:</b>
+                                <%= booking.checkOut.toDateString() %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <p><i class="fa-solid fa-user me-1"></i><b>Guests:</b>
+                                <%= booking.guests %>
+                            </p>
+                            <h4 class="text-danger">Total Price: &#8377;<%= booking.totalPrice.toLocaleString("en-IN")
+                                    %>
+                            </h4>
+                        </div>
+                    </div>
+                    <p class="card-text"><i class="fa-solid fa-location-dot"></i>
+                        <%= booking.listing.location %>, <%= booking.listing.country %>
+                    </p>
+                </div>
+            </div>
+            <% <!-- Generate random rating between 3 and 4.5-->
+                let randomRating = (Math.random() * (4.5 - 3) + 3).toFixed(1);
+                // Round to nearest integer for the star display
+                let starDisplay = Math.round(randomRating);
+                %>
+                <div class="wonderlust-badge mb-2 p-3">
+                    <div class="d-flex align-items-center card-body">
+                        <p class="starability-result card-text" data-rating="<%= starDisplay %>">
+                            Rated: <%= randomRating %> stars
+                        </p>
+                        <span class="ms-2 text-muted card-text">(<%= randomRating %>)</span>
+                    </div>
+
+                    <p class="mt-1 mb-0 card-text" style="font-size: 0.9rem; color: #222;">
+                        <i class="fa-solid fa-circle-check" style="color: #fe424d;"></i>
+                        <b>Verified by Wonderlust</b>
+                    </p>
+                </div>
+
+        </div>
+
+        <% if(booking.listing.geometry.coordinates){%>
+            <div class="col-12 col-md-8 offset-md-2 mb-3 mt-4">
+                <h3>where you'll be</h3>
+                <div id="map"></div>
+
+            </div>
+            <%}%>
+    </div>
+
+
+    <script src="/javascript/map.js"></script>
