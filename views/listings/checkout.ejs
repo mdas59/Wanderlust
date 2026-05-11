@@ -1,0 +1,34 @@
+<% layout("layouts/boilerplate") -%>
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+        <h3>Confirm and Pay</h3>
+        <div class="card listing-card">
+            <div class="card-body">
+                <h5><%= listing.title %></h5>
+                <hr>
+                <p><b>Dates:</b> <%= bookingDetails.checkIn %> to <%= bookingDetails.checkOut %></p>
+                <p><b>Guests:</b> <%= bookingDetails.guests %></p>
+                <p><b>Total Price:</b> &#8377;<%= bookingDetails.totalPrice.toLocaleString("en-IN") %></p>
+                
+                <hr>
+                <h4>Select Payment Method</h4>
+                <form action="/listings/<%= listing._id %>/book/process" method="POST">
+                    <input type="hidden" name="checkIn" value="<%= bookingDetails.checkIn %>">
+                    <input type="hidden" name="checkOut" value="<%= bookingDetails.checkOut %>">
+                    <input type="hidden" name="guests" value="<%= bookingDetails.guests %>">
+
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="paymentMethod" id="card" value="card" checked>
+                        <label class="form-check-label" for="card">Credit/Debit Card</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="paymentMethod" id="upi" value="upi">
+                        <label class="form-check-label" for="upi">UPI / Net Banking</label>
+                    </div>
+
+                    <button class="btn btn-danger w-100">Pay Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

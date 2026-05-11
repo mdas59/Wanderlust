@@ -1,8 +1,9 @@
-<% layout("layouts/boilerplate") -%>
-    <%- include("../includes/profileHeader.ejs") %>
+<% layout("layouts/boilerplate") -%> 
+     <%- include("../includes/profileHeader.ejs") %> 
 
         <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-2 px-5">
             <% for(let booking of bookings) { %>
+                <% if (booking.listing) { %>
                 <a href="/activities/stays/<%= booking._id %>" class="list-link">
                     <div class="card col listing-card">
                         <img src="<%= booking.listing.image.url %>" class="card-img-top" style="height: 20rem;">
@@ -22,10 +23,22 @@
                                 </b>
                                 <br>
                                 <small class="text-muted">Stay: <%= booking.checkIn.toDateString() %></small>
-
+                                <br>
+                                 <% if(booking.status === 'confirmed') { %>
+                                      <span class="badge rounded-pill bg-success">Confirmed</span>
+                                 <% } else { %>
+                                     <span class="badge rounded-pill bg-warning text-dark">Pending</span>
+                                 <% } %>
                             </p>
                         </div>
                     </div>
                 </a>
+                <% } else { %>
+        <div class="card col listing-card">
+            <div class="card-body">
+                <p class="card-text text-muted">This listing is no longer available.</p>
+            </div>
+        </div>
+    <% } %>
                 <% } %>
         </div>
