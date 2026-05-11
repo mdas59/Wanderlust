@@ -26,9 +26,58 @@
                         <label class="form-check-label" for="upi">UPI / Net Banking</label>
                     </div>
 
-                    <button class="btn btn-danger w-100">Pay Now</button>
+                 <button id="rzp-button1" class="btn btn-danger w-100">Pay with Razorpay</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+const options = {
+    "key": "<%= keyId %>", 
+    "amount": "<%= bookingDetails.totalPrice * 100 %>",
+    "currency": "INR",
+    "name": "WanderLust",
+    "description": "Booking for <%= listing.title %>",
+    "order_id": "<%= orderId %>", 
+    "handler": function (response){
+        // This runs after successful payment
+        // We need to send the payment details to our server to save the booking
+        const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/listings/<%= listing._id %>/book/process';
+
+        const fields = {
+            paymentId: response.razorpay_payment_id,
+            orderId: response.razorpay_order_id,
+            signature: response.razorpay_signature,
+            checkIn: "<%= bookingDetails.checkIn %>",
+            checkOut: "<%= bookingDetails.checkOut %>",
+            guests: "<%= bookingDetails.guests %>",
+            paymentMethod:  selectedMethod,
+            paymentStatus:  "<%= bookingDetails.paymentStatus %>",
+
+        };
+
+        for (const key in fields) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = key;
+            input.value = fields[key];
+            form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    },
+    "theme": { "color": "#fe424d" }
+};
+const rzp1 = new Razorpay(options);
+document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>

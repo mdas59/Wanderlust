@@ -1,5 +1,6 @@
 const User = require("../models/users.js");
 const Listing = require("../models/listings.js");
+const Booking = require("../models/bookings.js");
 
 // signup functionality
 module.exports.signup = async (req, res, next) => {
@@ -49,36 +50,66 @@ module.exports.logout = (req, res, next) => {
   });
 };
 
+
+module.exports.renderProfile = async (req, res) => {
+    const user = await User.findById(req.user._id);
+    res.render("users/profile.ejs", { user });
+};
+
+// update user profile details
+module.exports.updateProfile = async (req, res) => {
+    let { bio, phoneNumber } = req.body;
+    let user = await User.findById(req.user._id);
+    
+    // text fields
+    user.bio = bio;
+    user.phoneNumber = phoneNumber;
+
+    //image if a new one is uploaded
+  
+    const url = req.file ? req.file.path : "";
+    const filename = req.file ? req.file.filename : "";
+    user.profilePic = { url: url, filename: filename };
+    
+    
+    await user.save();
+    req.flash("success", "Profile updated successfully!");
+    res.redirect("/profile");
+};
+
+
 // activities functionality
 module.exports.renderMyStays = async (req, res) => {
-  // populate the 'listing' inside each booking object
-  const user = await User.findById(req.user._id).populate({
-    path: "bookings",
-    populate: { path: "listing" },
-  });
-  res.render("listings/myStays.ejs", {
-    bookings: user.bookings,
-    activeTab: "stays",
-  });
+  try {
+    const user = await User.findById(req.user._id).populate({
+      path: "bookings",
+      populate: { path: "listing" },
+    });
+    const userBookings = user.bookings || [];
+
+    res.render("listings/myStays", {
+      bookings: userBookings,
+      activeTab: "stays",
+    });
+  } catch (err) {
+    console.error("Database Error:", err);
+    res.status(500).send("Internal Server Error");
+  }
 };
 
 // render a specific booking summary
 module.exports.renderBookingSummary = async (req, res) => {
   const { bookingId } = req.params;
-  const user = await User.findById(req.user._id).populate({
-    path: "bookings",
-    populate: { path: "listing", populate: { path: "owner" } },
-  });
 
-  // find the specific booking from the user's array
-  const booking = user.bookings.find((b) => b._id.toString() === bookingId);
+  const booking = await Booking.findById(bookingId).populate("listing");
 
   if (!booking) {
     req.flash("error", "Booking not found");
     return res.redirect("/activities/stays");
   }
-  res.render("listings/bookingShow.ejs", { booking });
+  res.render("listings/bookingShow.ejs", {booking});
 };
+
 
 // render a page with wishlist items by a user
 module.exports.renderMyWishlists = async (req, res) => {
@@ -128,5 +159,27 @@ module.exports.showMyListing = async (req, res) => {
     return res.redirect("/activities/listings");
   }
 
-  res.render("listings/myListing.ejs", { list });
+  // to get all booking details for the listing
+  let bookings = [];
+  if (req.user && list.owner._id.equals(req.user._id)) {
+        const Booking = require("../models/bookings.js"); // Ensure path is correct
+        bookings = await Booking.find({ list: listid })
+            .populate("customer")
+            .sort({ createdAt: -1 }); // recent to older
+    }
+  res.render("listings/myListing.ejs", { list, bookings });
+};
+
+// cancel a booking
+module.exports.cancelBooking = async (req, res) => {
+    let { bookingId } = req.params;
+    
+  //  delete the booking document
+    await Booking.findByIdAndDelete(bookingId);
+
+    // delete the reference from the User's booking array
+    await User.findByIdAndUpdate(req.user._id, { $pull: { bookings: bookingId } });
+
+    req.flash("success", "Booking cancelled successfully.");
+    res.redirect("/activities/stays");
 };

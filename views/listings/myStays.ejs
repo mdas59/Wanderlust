@@ -22,13 +22,13 @@
                                     <%= booking.listing.title %>
                                 </b>
                                 <br>
-                                <small class="text-muted">Stay: <%= booking.checkIn.toDateString() %></small>
+                                <small class="text-muted">Stay: <%= booking.checkIn.toDateString() %> &nbsp; - &nbsp; <%= booking.checkOut.toDateString() %></small>
                                 <br>
-                                 <% if(booking.status === 'confirmed') { %>
-                                      <span class="badge rounded-pill bg-success">Confirmed</span>
-                                 <% } else { %>
-                                     <span class="badge rounded-pill bg-warning text-dark">Pending</span>
-                                 <% } %>
+                                <span class="badge rounded-pill bg-success mt-2">
+                                     <%= booking.status || 'Confirmed' %>
+                                </span>
+                                <br>
+                                <small class="text-dark">Total Paid: &#8377;<%= booking.totalPrice.toLocaleString("en-IN") %></small>
                             </p>
                         </div>
                     </div>

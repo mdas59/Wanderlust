@@ -52,6 +52,19 @@
                     </p>
                 </div>
             </div>
+            <div class="row">
+                        <div class="col-md-6">
+             <p><b>Payment Method:</b> <%= booking.paymentMethod.toUpperCase() %></p>
+             </div>
+             <div class="col-md-6 text-md-end">
+                <b>Status:</b> <span class="badge bg-success"><%= booking.paymentStatus %></span>
+                </div>
+                <form action="/activities/stays/<%= booking._id %>?_method=DELETE" method="POST">
+                    <button class="btn btn-outline-danger btn-sm mt-3">Cancel Booking</button>
+                </form>
+            </div>
+
+            <hr>
             <% <!-- Generate random rating between 3 and 4.5-->
                 let randomRating = (Math.random() * (4.5 - 3) + 3).toFixed(1);
                 // Round to nearest integer for the star display
@@ -71,6 +84,7 @@
                     </p>
                 </div>
 
+           
         </div>
 
         <% if(booking.listing.geometry.coordinates){%>

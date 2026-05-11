@@ -96,6 +96,34 @@
 
         </div>
 
+        <% if(currentUser && listing.owner._id.equals(currentUser._id) && bookings.length > 0) { %>
+<hr>
+<div class="col-12 mb-3 px-5">
+    <h3 class="text-center">Recent Bookings</h3>
+    <div class="booking-slider d-flex gap-3 pb-3" style="overflow-x: auto; scroll-behavior: smooth;">
+        <% for(let booking of bookings) { %>
+            <div class="card booking-history-card p-3 shadow-sm" style="min-width: 280px; border-radius: 15px;">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="user-avatar bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                        <%= booking.customer.username[0].toUpperCase() %>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">@<%= booking.customer.username %></h6>
+                        <small class="text-muted"><%= booking.customer.email %></small>
+                    </div>
+                </div>
+                <hr class="my-2">
+                <p class="mb-1"><b>Dates:</b> <%= booking.checkIn.toDateString() %> - <%= booking.checkOut.toDateString() %></p>
+                <p class="mb-1"><b>Guests:</b> <%= booking.guests %></p>
+                <p class="mb-0"><b>Revenue:</b> <span class="text-success">&#8377;<%= booking.totalPrice.toLocaleString("en-IN") %></span></p>
+                <div class="mt-2 text-end">
+                    <span class="badge rounded-pill bg-info text-dark">Confirmed</span>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+<% } %>
         <hr>
 
         <div class="col-8 offset-2 mb-3 no-reviews">
@@ -110,6 +138,7 @@
             <%}%>
               <% if(currentUser){%>
                 <hr />
+                <% if(canReview) { %>
                 <h4>Leave a review</h4>
                 <form action="/listings/<%=listing._id%>/reviews" method="post" novalidate class="needs-validation">
 
@@ -138,15 +167,21 @@
 
                     <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control"
                       required></textarea>
-                    <div class="invalid-feedback">Please add some comments fot review</div>
+                    <div class="invalid-feedback">Please add some comments for review</div>
                   </div>
                   <button type="submit" class="btn btn-submit">Submit</button>
                 </form>
                 <br>
-                <% }%>
+                } else { %>
+                    <div class="alert alert-light border shadow-sm mt-3" role="alert">
+                        <i class="fa-solid fa-circle-info text-info me-2"></i>
+                              Reviews can only be submitted after you have completed your stay at this location.
+                     </div>
+                   <% } %>
+              <% }%>
 
 
-                  <hr />
+                 
 
 
                   <%if(listing.reviews.length>0) {%>
@@ -158,6 +193,7 @@
                           <div class="card-body">
 
                             <h5 class="card-title">@<%= review.author.username %>
+                              <span class="badge rounded-pill bg-success" style="font-size: 0.6rem;">Verified Guest</span>
                             </h5>
 
 

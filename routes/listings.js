@@ -60,7 +60,10 @@ router
 router
   .route("/:id/booking")
   .get(isLoggedin, isNotOwner, wrapAsync(listingController.bookListing))
-  .post(isLoggedin, isNotOwner, wrapAsync(listingController.confirmBooking));
+  .post(isLoggedin, isNotOwner, wrapAsync(listingController.renderCheckout));
+
+// confirm payment
+router.post("/:id/book/process", isLoggedin, wrapAsync(listingController.processPayment));
 
 // adding a listing to user's wishlist
 router.post(

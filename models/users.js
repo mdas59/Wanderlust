@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
+const Booking = require("./bookings.js");
 const passportLocalMongoose = require("passport-local-mongoose").default;
 
 const userSchema = new Schema({
@@ -13,15 +14,9 @@ const userSchema = new Schema({
   // to store booking history
   bookings: [
     {
-      listing: {
         type: Schema.Types.ObjectId,
-        ref: "Listing",
-      },
-      checkIn: Date,
-      checkOut: Date,
-      guests: Number,
-      totalPrice: Number,
-    },
+        ref: "Booking",
+      }
   ],
   // to store wishlist items
   wishlist: [
@@ -30,6 +25,15 @@ const userSchema = new Schema({
       ref: "Listing",
     },
   ],
+  profilePic: {
+        url: {
+            type: String,
+            default: "https://res.cloudinary.com/demo/image/upload/v1622550000/sample.jpg" // Default placeholder
+        },
+        filename: String
+    },
+    bio: String,
+    phoneNumber: String
 });
 
 userSchema.plugin(passportLocalMongoose);

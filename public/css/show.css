@@ -97,7 +97,30 @@
     margin-bottom: 0 !important;
 }
 
+/* owner booking slider */
+.booking-slider::-webkit-scrollbar {
+    height: 8px;
+}
 
+.booking-slider::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.booking-slider::-webkit-scrollbar-thumb {
+    background: #fe424d; /* Matches Wanderlust theme */
+    border-radius: 10px;
+}
+
+.booking-history-card {
+    border: 1px solid #ddd;
+    transition: transform 0.2s;
+}
+
+.booking-history-card:hover {
+    transform: translateY(-5px);
+    border-color: #fe424d;
+}
 
 #map {
     width: 100%;

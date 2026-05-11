@@ -32,11 +32,10 @@ const bookingSchema = new Schema({
     paymentMethod: {
         type: String,
         enum: ["card", "upi", "cash_on_arrival"],
-        required: true
     },
     paymentStatus: {
         type: String,
-        enum: ["pending", "paid", "partially_paid", "refunded", "cancelled"],
+        enum: ["confirmed","pending", "paid", "partially_paid", "refunded", "cancelled"],
         default: "pending"
     },
     razorpayOrderId: String,

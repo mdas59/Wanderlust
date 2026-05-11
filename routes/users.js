@@ -3,6 +3,10 @@ const router = express.Router();
 const User = require("../models/users.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const passport = require("passport");
+const multer = require('multer');
+const { storage } = require('../cloudConfig.js');
+const upload = multer({ storage });
+
 const { savedRedirectUrl } = require("../middlewear.js");
 
 const Listing = require("../models/listings.js");
@@ -32,6 +36,14 @@ router
   );
 
 router.get("/logout", userController.logout);
+
+
+// route to update profile
+router.route("/profile")
+  .get(isLoggedin, wrapAsync(userController.renderProfile))
+  .put(isLoggedin, upload.single("profilePic"), wrapAsync(userController.updateProfile));
+
+
 
 // routes to get several activities page
 router.get(
@@ -65,5 +77,13 @@ router.get(
   isLoggedin,
   wrapAsync(userController.showMyListing),
 );
+
+router.delete(
+  "/activities/stays/:bookingId",
+  isLoggedin,
+  wrapAsync(userController.cancelBooking)
+);
+
+
 
 module.exports = router;

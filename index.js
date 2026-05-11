@@ -110,7 +110,6 @@ app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", usersRouter);
 
 //middlewear for error handling in database
-
 app.use((err, req, res, next) => {
   let { status = 501, message = "something went wrong!" } = err;
   res.status(status).render("errors/error.ejs", { message });

@@ -58,6 +58,36 @@
 
     </div>
 
+
+    
+        <% if(currentUser && list.owner._id.equals(currentUser._id) && bookings.length > 0) { %>
+<hr>
+<div class="col-12 mb-3 px-5">
+    <h3 class="text-center">Recent Bookings</h3>
+    <div class="booking-slider d-flex gap-3 pb-3" style="overflow-x: auto; scroll-behavior: smooth;">
+        <% for(let booking of bookings) { %>
+            <div class="card booking-history-card p-3 shadow-sm" style="min-width: 280px; border-radius: 15px;">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="user-avatar bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                        <%= booking.customer.username[0].toUpperCase() %>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">@<%= booking.customer.username %></h6>
+                        <small class="text-muted"><%= booking.customer.email %></small>
+                    </div>
+                </div>
+                <hr class="my-2">
+                <p class="mb-1"><b>Dates:</b> <%= booking.checkIn.toDateString() %> - <%= booking.checkOut.toDateString() %></p>
+                <p class="mb-1"><b>Guests:</b> <%= booking.guests %></p>
+                <p class="mb-0"><b>Revenue:</b> <span class="text-success">&#8377;<%= booking.totalPrice.toLocaleString("en-IN") %></span></p>
+                <div class="mt-2 text-end">
+                    <span class="badge rounded-pill bg-info text-dark">Confirmed</span>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+<% } %>
     <hr />
 
 
