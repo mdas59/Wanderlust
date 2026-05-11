@@ -174,11 +174,23 @@ module.exports.showMyListing = async (req, res) => {
 module.exports.cancelBooking = async (req, res) => {
     let { bookingId } = req.params;
     
-  //  delete the booking document
-    await Booking.findByIdAndDelete(bookingId);
+  //  find the booking document
+    const booking= await Booking.findById(bookingId);
+
+    if (!booking) {
+        req.flash("error", "Booking not found.");
+        return res.redirect("/activities/stays");
+    }
 
     // delete the reference from the User's booking array
-    await User.findByIdAndUpdate(req.user._id, { $pull: { bookings: bookingId } });
+    // await User.findByIdAndUpdate(req.user._id, { $pull: { bookings: bookingId } });
+
+    // refund logic
+    //live app: await razorpay.payments.refund(booking.paymentId);
+    
+    booking. paymentStatus = "cancelled";
+    booking.refundId = "REFUND_" + Math.random().toString(36).substr(2, 9).toUpperCase();
+    await booking.save();
 
     req.flash("success", "Booking cancelled successfully.");
     res.redirect("/activities/stays");

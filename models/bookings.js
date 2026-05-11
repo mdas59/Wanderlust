@@ -40,7 +40,7 @@ const bookingSchema = new Schema({
     },
     razorpayOrderId: String,
     razorpayPaymentId: String,
-    
+    razorpayRefundtId: String,
     //Financial breakdown
     amountPaid: {
         type: Number,

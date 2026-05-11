@@ -57,11 +57,18 @@
              <p><b>Payment Method:</b> <%= booking.paymentMethod.toUpperCase() %></p>
              </div>
              <div class="col-md-6 text-md-end">
-                <b>Status:</b> <span class="badge bg-success"><%= booking.paymentStatus %></span>
+                <b>Status:</b>   <% if(booking.paymentStatus == "cancelled") { %>
+                      <p class="text-danger"><b>Status:</b> Cancelled (Refunded)</p>
+                                    
+                      <% } else { %>
+                    <span class="badge bg-success"><%= booking.paymentStatus %></span>
+                       <% } %>
                 </div>
+                <% if(booking. paymentStatus != "cancelled") { %>
                 <form action="/activities/stays/<%= booking._id %>?_method=DELETE" method="POST">
                     <button class="btn btn-outline-danger btn-sm mt-3">Cancel Booking</button>
                 </form>
+                 <% } %>
             </div>
 
             <hr>

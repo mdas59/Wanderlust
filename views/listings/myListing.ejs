@@ -81,7 +81,13 @@
                 <p class="mb-1"><b>Guests:</b> <%= booking.guests %></p>
                 <p class="mb-0"><b>Revenue:</b> <span class="text-success">&#8377;<%= booking.totalPrice.toLocaleString("en-IN") %></span></p>
                 <div class="mt-2 text-end">
-                    <span class="badge rounded-pill bg-info text-dark">Confirmed</span>
+                   <% if(booking.status === "cancelled") { %>
+                         <span class="badge rounded-pill bg-danger">Cancelled & Refunded</span>
+                         <br>
+                         <small class="text-muted" style="font-size: 0.7rem;">ID: <%= booking.refundId %></small>
+                    <% } else { %>
+                         <span class="badge rounded-pill bg-success">Confirmed</span>
+                    <% } %>
                 </div>
             </div>
         <% } %>

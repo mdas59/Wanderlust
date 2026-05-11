@@ -24,9 +24,13 @@
                                 <br>
                                 <small class="text-muted">Stay: <%= booking.checkIn.toDateString() %> &nbsp; - &nbsp; <%= booking.checkOut.toDateString() %></small>
                                 <br>
+                                 <% if(booking. paymentStatus == "cancelled") { %>
+                                    <p class="text-danger"><b>Status:</b> Cancelled (Refunded)</p>
+                                    <% } else { %>
                                 <span class="badge rounded-pill bg-success mt-2">
-                                     <%= booking.status || 'Confirmed' %>
+                                     <%= booking. paymentStatus || 'Confirmed' %>
                                 </span>
+                                <% } %>
                                 <br>
                                 <small class="text-dark">Total Paid: &#8377;<%= booking.totalPrice.toLocaleString("en-IN") %></small>
                             </p>
